@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru" x-data="{ section: 'electric' }">
+<head>
+  <meta charset="UTF-8" />
+  <title>Шпаргалка к городской олимпиаде по физике (8 класс)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Alpine.js -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f3b63 0, #050816 55%, #02010a 100%);
+      color: #e5ecff;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .nav button {
+      border-radius: 999px;
+      border: 1px solid #3b82f6;
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5ecff;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.0);
+      white-space: nowrap;
+    }
+
+    .nav button.active {
+      background: linear-gradient(90deg, #2563eb, #22d3ee);
+      color: #0b1120;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .nav button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 14px 16px;
+      box-shadow: 0 0 18px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(59, 130, 246, 0.12), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      white-space: nowrap;
+    }
+
+    .formula-block {
+      margin: 6px 0;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(59, 130, 246, 0.7);
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
+    }
+
+    .formula-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 4px;
+      font-size: 0.86rem;
+    }
+
+    .list li {
+      margin-bottom: 3px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #38bdf8;
+    }
+
+    .tips-title {
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+      color: #a5b4fc;
+    }
+
+    .tip {
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .toggle {
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      color: #7dd3fc;
+    }
+
+    .toggle span {
+      font-size: 0.9em;
+    }
+
+    .unit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .unit-table th,
+    .unit-table td {
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 4px 5px;
+      text-align: left;
+    }
+
+    .unit-table th {
+      background: rgba(30, 64, 175, 0.7);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <h1>Шпаргалка по физике к городской олимпиаде (8 класс)</h1>
+      <p class="subtitle">
+        Темы подобраны под задачи: электрический нагрев, проводники, линзы, механика + тепло.<br />
+        <span class="muted">Все формулы — в Unicode: можно распечатать или держать рядом на телефоне.</span>
+      </p>
+    </header>
+
+    <!-- Навигация по темам -->
+    <nav class="nav">
+      <button :class="section === 'electric' ? 'active' : ''" @click="section = 'electric'">
+        Электрический нагрев
+      </button>
+      <button :class="section === 'wire' ? 'active' : ''" @click="section = 'wire'">
+        Нагрев проводника
+      </button>
+      <button :class="section === 'lens' ? 'active' : ''" @click="section = 'lens'">
+        Линзы и изображения
+      </button>
+      <button :class="section === 'bullet' ? 'active' : ''" @click="section = 'bullet'">
+        Механика → тепло
+      </button>
+      <button :class="section === 'units' ? 'active' : ''" @click="section = 'units'">
+        Единицы и лайфхаки
+      </button>
+    </nav>
+
+    <!-- Блок 1. Электрический нагреватель (задача 1) -->
+    <section x-show="section === 'electric'" x-transition.opacity.duration.200ms>
+      <div class="grid">
+        <article class="card">
+          <div class="card-inner">
+            <h2>
+              1. Электрическая печь, кипячение воды
+              <span class="tag">Тема: ток и нагрев</span>
+            </h2>
+
+            <div class="pill-row">
+              <span class="pill">Работа тока и мощность</span>
+              <span class="pill">КПД нагревателя</span>
+              <span class="pill">Сопротивление проволоки</span>
+              <span class="pill">Удельное сопротивление ρ</span>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Мощность и работа тока</div>
+              <div>P = U · I</div>
+              <div>P = I² · R</div>
+              <div>P = U² / R</div>
+              <div>A = P · t = U · I · t</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Нагрев и парообразование воды</div>
+              <div>Qₙₐгʀ = c · m · ΔT</div>
+              <div>Qₚₐʀ = λ · m</div>
+              <div>Qₒ₆щ = Qₙₐгʀ + Qₚₐʀ</div>
+              <div>η = Qₒ₆щ / A → A = Qₒ₆щ / η</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Проволока из нихрома</div>
+              <div>R = ρ · l / S</div>
+              <div>l = R · S / ρ</div>
+              <div class="muted">
+                ρ — удельное сопротивление (Ом · м)<br />
+                S — площадь поперечного сечения (м²), l — длина (м).
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>Сначала находят количество теплоты, необходимое воде для нагрева до 100 °C и кипения.</li>
+              <li>Через КПД находят полную работу тока A, затем мощность P и ток I или сопротивление R.</li>
+              <li>По формуле R = ρ · l / S находят длину нихромовой проволоки.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="card" x-data="{ showSteps: false }">
+          <div class="card-inner">
+            <p class="tips-title">Алгоритм решения похожих задач</p>
+            <p class="tip">1. Перевести время в секунды, массы — в килограммы, кДж — в Дж.</p>
+            <p class="tip">2. Посчитать Qₙₐгʀ и Qₚₐʀ, сложить → Qₒ₆щ.</p>
+            <p class="tip">3. Учитывая КПД: A = Qₒ₆щ / η, далее P = A / t.</p>
+            <p class="tip">4. Выбрать удобную формулу мощности (через U и R или через I и R).</p>
+            <p class="tip">5. По R → длина проволоки: l = R · S / ρ.</p>
+
+            <div class="badge-row">
+              <span class="badge">t в секундах</span>
+              <span class="badge">kДж → ·10³ Дж</span>
+              <span class="badge">мм² → ·10⁻⁶ м²</span>
+            </div>
+
+            <div class="toggle" @click="showSteps = !showSteps">
+              <span x-text="showSteps ? 'Скрыть мини-пример' : 'Показать мини-пример без чисел'"></span>
+              <span x-text="showSteps ? '▲' : '▼'"></span>
+            </div>
+
+            <div x-show="showSteps" x-transition.opacity.duration.180ms class="muted" style="margin-top:6px;">
+              Пусть печь мощностью P кипятит воду массой m.<br />
+              1) Q = c · m · (100 °C − 20 °C) + λ · m.<br />
+              2) A = Q / η, P = A / t.<br />
+              3) R = U² / P, l = R · S / ρ.<br />
+              Числа подставляются по условию конкретной задачи.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Блок 2. Нагрев медного проводника (задача 2) -->
+    <section x-show="section === 'wire'" x-transition.opacity.duration.200ms>
+      <div class="grid">
+        <article class="card">
+          <div class="card-inner">
+            <h2>
+              2. Медный проводник и изменение сопротивления
+              <span class="tag">Тема: сопротивление и температура</span>
+            </h2>
+
+            <div class="pill-row">
+              <span class="pill">Температурный коэффициент α</span>
+              <span class="pill">Масса через плотность ρ</span>
+              <span class="pill">Изменение внутренней энергии ΔU</span>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Сопротивление и температура</div>
+              <div>R(T) = R₀ · (1 + α · ΔT)</div>
+              <div>ΔR = R(T) − R₀ = R₀ · α · ΔT</div>
+              <div>ΔT = ΔR / (R₀ · α)</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Геометрия проводника</div>
+              <div>V = S · l</div>
+              <div>m = ρ · V = ρ · S · l</div>
+              <div class="muted">ρ — плотность вещества (кг/м³), S — площадь сечения.</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Изменение внутренней энергии</div>
+              <div>ΔU = m · c · ΔT</div>
+              <div>ΔU = ρ · S · l · c · ΔT</div>
+            </div>
+
+            <ul class="list">
+              <li>По ΔR и α находят изменение температуры проводника ΔT.</li>
+              <li>Через геометрию и плотность получают массу m проводника.</li>
+              <li>Затем находят ΔU по формуле ΔU = m · c · ΔT.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="card" x-data="{ showSigma: false }">
+          <div class="card-inner">
+            <p class="tips-title">Полезные замечания</p>
+            <p class="tip">Если дана удельная проводимость σ, то удельное сопротивление:</p>
+            <div class="formula-block">
+              <div class="formula-title">Связь σ и ρₑ</div>
+              <div>σ = 1 / ρₑ → ρₑ = 1 / σ</div>
+              <div>R = ρₑ · l / S</div>
+            </div>
+
+            <p class="tip">Часто длину l можно найти из начального сопротивления R₀ и ρₑ.</p>
+
+            <div class="toggle" @click="showSigma = !showSigma">
+              <span x-text="showSigma ? 'Скрыть быстрый план' : 'Быстрый план решения'"></span>
+              <span x-text="showSigma ? '▲' : '▼'"></span>
+            </div>
+
+            <div x-show="showSigma" x-transition.opacity.duration.180ms class="muted" style="margin-top:6px;">
+              1) Найти R₀ из условия (если не дано явно).<br />
+              2) ΔT = ΔR / (R₀ · α).<br />
+              3) Через σ → ρₑ = 1 / σ, затем l или S из R₀ = ρₑ · l / S.<br />
+              4) Масса: m = ρ · S · l.<br />
+              5) ΔU = m · c · ΔT.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Блок 3. Тонкая линза (задача 3) -->
+    <section x-show="section === 'lens'" x-transition.opacity.duration.200ms>
+      <div class="grid">
+        <article class="card">
+          <div class="card-inner">
+            <h2>
+              3. Тонкая линза и увеличение изображения
+              <span class="tag">Тема: геометрическая оптика</span>
+            </h2>
+
+            <div class="pill-row">
+              <span class="pill">Формула тонкой линзы</span>
+              <span class="pill">Линейное увеличение</span>
+              <span class="pill">Связь расстояний</span>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Основные обозначения</div>
+              <div>dₒ — расстояние от предмета до линзы</div>
+              <div>dᵢ — расстояние от изображения до линзы</div>
+              <div>f — фокусное расстояние</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Формула линзы</div>
+              <div>1 / f = 1 / dₒ + 1 / dᵢ</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Увеличение</div>
+              <div>Γ = hᵢ / hₒ = dᵢ / dₒ</div>
+              <div class="muted">
+                Γ &gt; 1 — изображение больше предмета,<br />
+                Γ &lt; 1 — изображение уменьшенное.
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>В задачах типа олимпиады часто известно расстояние между предметом и изображением L.</li>
+              <li>Тогда: L = dₒ + dᵢ, а также выполняется формула линзы.</li>
+              <li>Решают систему из двух уравнений, затем находят увеличение Γ.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="card" x-data="{ showHint: false }">
+          <div class="card-inner">
+            <p class="tips-title">Один из типичных приёмов</p>
+            <p class="tip">
+              Если по условию «расстояние между предметом и изображением равно половине фокусного расстояния линзы»,
+              то:
+            </p>
+
+            <div class="formula-block">
+              <div class="formula-title">Идея решения</div>
+              <div>L = dₒ + dᵢ = f / 2</div>
+              <div>1 / f = 1 / dₒ + 1 / dᵢ</div>
+            </div>
+
+            <p class="tip">
+              Можно выразить, например, dᵢ = f / 2 − dₒ и подставить во второе уравнение, чтобы найти dₒ и dᵢ.
+            </p>
+
+            <div class="toggle" @click="showHint = !showHint">
+              <span x-text="showHint ? 'Скрыть формулу увеличения' : 'Подсказка по увеличению'"></span>
+              <span x-text="showHint ? '▲' : '▼'"></span>
+            </div>
+
+            <div x-show="showHint" x-transition.opacity.duration.180ms class="muted" style="margin-top:6px;">
+              После нахождения dₒ и dᵢ:<br />
+              Γ = dᵢ / dₒ.<br />
+              Знак Γ подсказывает, прямое или перевёрнутое изображение, но в олимпиадной задаче обычно достаточно
+              модуля |Γ|.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Блок 4. Пуля и плавление (задача 4) -->
+    <section x-show="section === 'bullet'" x-transition.opacity.duration.200ms>
+      <div class="grid">
+        <article class="card">
+          <div class="card-inner">
+            <h2>
+              4. Свинцовая пуля: скорость, чтобы расплавиться
+              <span class="tag">Тема: механика + тепловые явления</span>
+            </h2>
+
+            <div class="pill-row">
+              <span class="pill">Кинетическая энергия</span>
+              <span class="pill">Нагрев тела</span>
+              <span class="pill">Теплота плавления</span>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Кинетическая энергия пули</div>
+              <div>Eₖ = m · v² / 2</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Повышение температуры + плавление</div>
+              <div>Qₙₐgʀ = c · m · ΔT</div>
+              <div>Qₚₗₐᵥ = λ · m</div>
+              <div>Qₒ₆щ = Qₙₐgʀ + Qₚₗₐᵥ</div>
+            </div>
+
+            <div class="formula-block">
+              <div class="formula-title">Условие задачи</div>
+              <div>Предполагается, что Eₖ полностью превращается в тепло:</div>
+              <div>Eₖ = Qₒ₆щ</div>
+              <div>m · v² / 2 = m · (c · ΔT + λ)</div>
+              <div>v = √(2 · (c · ΔT + λ))</div>
+              <div class="muted">Здесь ΔT = tₚₗₐᵥ − tₙₐч.</div>
+            </div>
+
+            <ul class="list">
+              <li>Важно: массу m можно сократить, поэтому конкретное значение m пули не нужно.</li>
+              <li>Убедиться, что λ записано в Дж/кг (если дано в кДж/кг → умножить на 10³).</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="card" x-data="{ showPlan: false }">
+          <div class="card-inner">
+            <p class="tips-title">Пошаговый шаблон</p>
+            <p class="tip">1. Найти ΔT между начальной температурой и температурой плавления.</p>
+            <p class="tip">2. Записать Qₙₐgʀ и Qₚₗₐᵥ, сложить.</p>
+            <p class="tip">3. Приравнять Eₖ и Qₒ₆щ, выразить v.</p>
+
+            <div class="toggle" @click="showPlan = !showPlan">
+              <span x-text="showPlan ? 'Скрыть типичную ошибку' : 'Типичная ошибка'"></span>
+              <span x-text="showPlan ? '▲' : '▼'"></span>
+            </div>
+
+            <div x-show="showPlan" x-transition.opacity.duration.180ms class="muted" style="margin-top:6px;">
+              Частая ошибка — забыть один из вкладов: либо нагрев до tₚₗₐᵥ, либо теплоту плавления λ · m.
+              Всегда проверять: «Сначала нагрели, потом расплавили».
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Блок 5. Единицы и общие лайфхаки -->
+    <section x-show="section === 'units'" x-transition.opacity.duration.200ms>
+      <div class="grid">
+        <article class="card">
+          <div class="card-inner">
+            <h2>
+              5. Единицы СИ и быстрые переводы
+              <span class="tag">Систематизация</span>
+            </h2>
+
+            <table class="unit-table">
+              <thead>
+                <tr>
+                  <th>Величина</th>
+                  <th>Что может встретиться</th>
+                  <th>Перевод в СИ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Энергия, работа, теплота</td>
+                  <td>кДж, Дж</td>
+                  <td>1 кДж = 10³ Дж</td>
+                </tr>
+                <tr>
+                  <td>Масса</td>
+                  <td>г, кг</td>
+                  <td>1 г = 10⁻³ кг</td>
+                </tr>
+                <tr>
+                  <td>Объём</td>
+                  <td>см³, л</td>
+                  <td>1 см³ = 10⁻⁶ м³, 1 л = 10⁻³ м³</td>
+                </tr>
+                <tr>
+                  <td>Площадь сечения</td>
+                  <td>мм²</td>
+                  <td>1 мм² = 10⁻⁶ м²</td>
+                </tr>
+                <tr>
+                  <td>Время</td>
+                  <td>мин, ч</td>
+                  <td>1 мин = 60 с, 1 ч = 3600 с</td>
+                </tr>
+                <tr>
+                  <td>Температура</td>
+                  <td>°C</td>
+                  <td>ΔT в К и в °C одинаковы</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="badge-row" style="margin-top:8px;">
+              <span class="badge">Всегда приводить всё к СИ перед расчётами</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card" x-data="{ showOlymp: false }">
+          <div class="card-inner">
+            <p class="tips-title">Стратегия на олимпиаде</p>
+            <p class="tip">1. Сначала записать краткое условие и требуемое найти.</p>
+            <p class="tip">2. Записать формулы, не подставляя числа: увидеть цепочку расчётов.</p>
+            <p class="tip">3. Проверить размерности (единицы в обеих частях уравнения).</p>
+            <p class="tip">4. Подставить числа только в финальную формулу.</p>
+
+            <div class="toggle" @click="showOlymp = !showOlymp">
+              <span x-text="showOlymp ? 'Скрыть чек-лист' : 'Чек-лист перед сдачей работы'"></span>
+              <span x-text="showOlymp ? '▲' : '▼'"></span>
+            </div>
+
+            <div x-show="showOlymp" x-transition.opacity.duration.180ms class="muted" style="margin-top:6px;">
+              ▸ В каждом решении: дано, формулы, преобразования, аккуратная подстановка.<br />
+              ▸ Отдельно подписывать конечный ответ и единицы измерения.<br />
+              ▸ При сомнениях: прикинуть порядок величины (примерно, логично ли число).
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
